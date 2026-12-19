@@ -30,12 +30,13 @@ class ShortCutsManager extends BaseManager {
               document.activeElement === document.querySelector(selector)
           )
         ) {
-          // console.log(`Executing callback for key: ${key}`); // Debug log
+          event.preventDefault();
+          event.stopPropagation();
           callback(event);
         }
       }
     };
-    document.addEventListener('keydown', this.#eventListener);
+    document.addEventListener('keydown', this.#eventListener, true);
   }
 
   removeShortcut(key) {
@@ -47,7 +48,7 @@ class ShortCutsManager extends BaseManager {
   }
 
   disable() {
-    document.removeEventListener('keydown', this.#eventListener);
+    document.removeEventListener('keydown', this.#eventListener, true);
   }
 
   // update(newShortcuts) {
